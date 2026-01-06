@@ -1,0 +1,27 @@
+# Zig build artifacts
+zig-out/
+.zig-cache/
+zig-cache/
+
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Debug
+*.pdb

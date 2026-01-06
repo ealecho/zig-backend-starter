@@ -1,0 +1,131 @@
+info:
+  name: Zig Todo API
+  schema: https://schema.getpostman.com/json/collection/v2.1.0/collection.json
+
+variable:
+  - key: baseUrl
+    value: http://localhost:8080
+  - key: token
+    value: ""
+
+item:
+  - name: Auth
+    item:
+      - name: Register
+        request:
+          method: POST
+          url: "{{baseUrl}}/api/auth/register"
+          header:
+            - key: Content-Type
+              value: application/json
+          body:
+            mode: raw
+            raw: |
+              {
+                "username": "testuser",
+                "email": "test@example.com",
+                "password": "password123"
+              }
+
+      - name: Login
+        request:
+          method: POST
+          url: "{{baseUrl}}/api/auth/login"
+          header:
+            - key: Content-Type
+              value: application/json
+          body:
+            mode: raw
+            raw: |
+              {
+                "email": "test@example.com",
+                "password": "password123"
+              }
+        event:
+          - listen: test
+            script:
+              type: text/javascript
+              exec:
+                - "var jsonData = pm.response.json();"
+                - "if (jsonData.token) {"
+                - "    pm.collectionVariables.set('token', jsonData.token);"
+                - "}"
+
+  - name: Todos
+    item:
+      - name: List Todos
+        request:
+          method: GET
+          url: "{{baseUrl}}/api/todos"
+          header:
+            - key: Authorization
+              value: "Bearer {{token}}"
+
+      - name: Create Todo
+        request:
+          method: POST
+          url: "{{baseUrl}}/api/todos"
+          header:
+            - key: Content-Type
+              value: application/json
+            - key: Authorization
+              value: "Bearer {{token}}"
+          body:
+            mode: raw
+            raw: |
+              {
+                "title": "My new todo",
+                "description": "Todo description"
+              }
+
+      - name: Get Todo
+        request:
+          method: GET
+          url: "{{baseUrl}}/api/todos/1"
+          header:
+            - key: Authorization
+              value: "Bearer {{token}}"
+
+      - name: Update Todo (PUT)
+        request:
+          method: PUT
+          url: "{{baseUrl}}/api/todos/1"
+          header:
+            - key: Content-Type
+              value: application/json
+            - key: Authorization
+              value: "Bearer {{token}}"
+          body:
+            mode: raw
+            raw: |
+              {
+                "title": "Updated title",
+                "description": "Updated description",
+                "is_done": true
+              }
+
+      - name: Patch Todo
+        request:
+          method: PATCH
+          url: "{{baseUrl}}/api/todos/1"
+          header:
+            - key: Content-Type
+              value: application/json
+            - key: Authorization
+              value: "Bearer {{token}}"
+          body:
+            mode: raw
+            raw: |
+              {
+                "title": "Patched title",
+                "description": null,
+                "is_done": true
+              }
+
+      - name: Delete Todo
+        request:
+          method: DELETE
+          url: "{{baseUrl}}/api/todos/1"
+          header:
+            - key: Authorization
+              value: "Bearer {{token}}"

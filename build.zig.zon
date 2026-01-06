@@ -1,0 +1,35 @@
+.{
+    .name = .zig_todo,
+    .version = "0.1.0",
+    .fingerprint = 0x92645543b911ab88,
+    .minimum_zig_version = "0.15.2",
+
+    .dependencies = .{
+        .tokamak = .{
+            .url = "git+https://github.com/cztomsik/tokamak?ref=main#a25b84dab9a0557f9496263529b08b574ac6b0e6",
+            .hash = "tokamak-2.0.0-FbnSecLCBgDbEBjqWvwY69Wc7tenKYDbGdNpH2JEByn-",
+        },
+        .pg = .{
+            .url = "git+https://github.com/karlseguin/pg.zig?ref=master#f8d4892387fbad2abdf775783e101e50a7114335",
+            .hash = "pg-0.0.0-Wp_7gag6BgD_QAZrPhNNEGpnUZR_LEkKT40Ura3p-4yX",
+        },
+        .jwt = .{
+            .url = "git+https://github.com/leroycep/zig-jwt?ref=master#77130b20aa17a259e119747e94272a462a14cc6c",
+            .hash = "jwt-0.0.1-HbWOuxtAAAApNHYj9q0gpHAyJo-2SvtyE4SlIDUliJgE",
+        },
+        .logly = .{
+            .url = "https://github.com/muhammad-fiaz/logly.zig/archive/refs/tags/0.1.0.tar.gz",
+            .hash = "logly-0.1.0-kZjLe3E9CgAODAxnYR91gJFNlruu5Kr7EQtfE85XMJIh",
+        },
+        .dotenv = .{
+            .url = "git+https://github.com/ealecho/dotenv-zig#main",
+            .hash = "dotenv-0.1.1-MkB8yJRIAAB-zhE4Ow1AME4kM-3GO93p-9UTMsyGYkZ_",
+        },
+    },
+
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
